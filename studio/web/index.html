@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare an original movie soundtrack with ComfortMix.">
+  <title>ComfortMix Studio</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <div class="shell mast-inner">
+    <a class="brand" href="/" aria-label="ComfortMix Studio home">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span>ComfortMix <strong>Studio</strong></span>
+    </a>
+    <span class="engine"><i aria-hidden="true"></i> Notebook engine</span>
+  </div>
+</header>
+
+<main class="shell">
+  <section id="launcher" class="launcher" aria-labelledby="page-title">
+    <div class="entry">
+      <h1 id="page-title">Hear the dialogue.<br><em>Keep the impact.</em></h1>
+      <p class="intro">Compare your movie’s soundtrack with ComfortMix. Bring quiet lines forward and ease loud effects while keeping the original picture.</p>
+      <div class="source-panel">
+        <div class="source-tabs" aria-label="Video source">
+          <button id="tab-file" aria-pressed="true" type="button">Upload video</button>
+          <button id="tab-url" aria-pressed="false" type="button">From URL</button>
+        </div>
+        <div id="file-panel">
+          <label id="drop" class="drop" for="file">
+            <span class="upload-symbol" aria-hidden="true">↑</span>
+            <span><strong id="filename">Choose or drop a video</strong><small>Up to 60 seconds · 256 MB</small></span>
+          </label>
+          <input class="visually-hidden" id="file" type="file" accept="video/*,.mkv,.avi,.mov,.mp4,.webm">
+        </div>
+        <div id="url-panel" hidden>
+          <label for="url">Direct video URL or local path</label>
+          <input id="url" type="text" placeholder="https://example.com/scene.mp4" autocomplete="off" spellcheck="false">
+        </div>
+        <button id="apply" class="primary" type="button">Apply ComfortMix</button>
+      </div>
+    </div>
+    <figure class="feature">
+      <div class="feature-image"><img src="/demo-still.jpg" alt="A woman speaking in the bundled Insidious excerpt"></div>
+      <figcaption>
+        <div><span class="feature-label">Demo scene</span><h2>Insidious</h2><p>20-second dialogue and jump-scare sequence</p></div>
+        <button id="demo" type="button" class="secondary"><span aria-hidden="true">▶</span> Load demo</button>
+      </figcaption>
+    </figure>
+  </section>
+
+  <p id="status" class="status" aria-live="polite" hidden></p>
+
+  <section id="workspace" hidden aria-label="Clip workspace">
+    <div class="workspace-head">
+      <div><button id="back" class="text-button" type="button">Choose another clip</button>
+        <h1 id="title">Scene</h1><p id="meta"></p></div>
+      <a id="download" class="secondary" download>Download WAV</a>
+    </div>
+
+    <div class="workspace-grid">
+      <section class="screen-panel" aria-label="Video and timeline">
+        <div class="screen">
+          <video id="picture" muted playsinline preload="auto" aria-label="Original film picture"></video>
+          <button id="screen-play" type="button" aria-label="Play scene"><span aria-hidden="true">▶</span></button>
+          <p id="video-error" hidden>The soundtrack is available below. Your browser could not decode the source picture.</p>
+        </div>
+        <div class="transport">
+          <button id="play" class="icon-button" type="button" aria-label="Play">▶</button>
+          <span id="time" class="mono">0:00.0</span>
+          <input id="seek" type="range" min="0" step=".01" aria-label="Playback position">
+          <label class="check"><input id="loop" type="checkbox"> Loop selection</label>
+        </div>
+        <div class="wave-panel">
+          <div class="wave-head"><strong>Soundtrack</strong><span id="peak" class="mono"></span></div>
+          <div id="timeline">
+            <canvas id="wave" aria-label="Waveform of the selected soundtrack"></canvas>
+            <div id="lanes"></div>
+          </div>
+          <div class="ticks mono"><span>0:00</span><span id="mid"></span><span id="end"></span></div>
+        </div>
+        <p id="credit" hidden><a href="https://www.youtube.com/watch?v=m3E0fG3qwrU&amp;t=90s">Insidious (2010)</a> · Movieclips · 1:30–1:50</p>
+        <audio id="audio" preload="auto"></audio>
+      </section>
+
+      <aside class="controls">
+        <section class="card">
+          <h2>Listen and compare</h2>
+          <div class="track-options" aria-label="Soundtrack">
+            <button type="button" data-track="original" aria-pressed="false">Original</button>
+            <button type="button" data-track="comfortmix" aria-pressed="true">ComfortMix</button>
+          </div>
+          <label class="check"><input id="match" type="checkbox"> Match dialogue level</label>
+          <div class="table-wrap">
+            <table aria-label="Original and processed levels">
+              <thead><tr><th></th><th>Original</th><th>ComfortMix</th></tr></thead>
+              <tbody id="metrics"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card windows">
+          <div class="card-head"><h2>Scene windows</h2><button id="detect" class="text-button" type="button">Detect again</button></div>
+          <p>Drag on the waveform or enter times in seconds.</p>
+          <div id="range-fields"></div>
+          <p id="range-status" aria-live="polite"></p>
+          <button id="reapply" class="primary" type="button">Reapply ComfortMix</button>
+        </section>
+
+        <details class="card tuning">
+          <summary>Processor settings</summary>
+          <div id="settings"></div>
+          <p class="gain-label">Applied gain over time</p>
+          <canvas id="gain" aria-label="Applied DSP gain over time"></canvas>
+        </details>
+      </aside>
+    </div>
+  </section>
+</main>
+</body>
+</html>
