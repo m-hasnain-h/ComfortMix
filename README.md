@@ -4,7 +4,7 @@ ComfortMix raises quiet dialogue and reduces loud effects within a movie scene. 
 
 ## Demo
 
-[▶ Watch the 43-second ComfortMix walkthrough](clips/comfortmix-walkthrough.mp4)
+https://github.com/user-attachments/assets/b6a8d4de-8998-4205-8d97-b8b86be09422
 
 Hear the same passage from *Insidious* twice. First, listen to the original
 soundtrack, where a quiet line is followed by a sudden jump scare. Then
