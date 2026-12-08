@@ -2,6 +2,23 @@
 
 ComfortMix raises quiet dialogue and reduces loud effects within a movie scene. It processes the soundtrack while preserving the original video. The browser Studio lets you switch between the original and processed audio, match dialogue levels for listening, drag the detected time windows, and download the processed WAV.
 
+## Demo
+
+[▶ Watch the 43-second ComfortMix walkthrough](clips/comfortmix-walkthrough.mp4)
+
+Hear the same passage from *Insidious* twice. First, listen to the original
+soundtrack, where a quiet line is followed by a sudden jump scare. Then
+listen to ComfortMix bring the dialogue forward and reduce the jump scare
+while keeping the original picture.
+
+The walkthrough shows how to:
+
+- **Load the demo** and see where ComfortMix detects dialogue and loud effects.
+- **Compare soundtracks** over the same playback range.
+- **Adjust a scene window** on the waveform and reapply processing.
+- **Export the processed soundtrack** as a WAV file.
+
+
 ## Run locally
 
 Use Python 3.12 or 3.13. Open a terminal in this folder and run:
